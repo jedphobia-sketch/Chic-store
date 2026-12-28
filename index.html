@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chic Store | متجر شيك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Chic Store</span>
+      <span class="brand-sub">متجر شيك</span>
+    </div>
+    <button class="cart-toggle" id="cartToggle" aria-label="فتح السلة">
+      🛍️ <span class="badge" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <h1>أناقة تدفئك في الشتاء</h1>
+    <p>مجموعة مختارة من الإكسسوارات والملابس الفاخرة</p>
+  </section>
+
+  <section class="toolbar">
+    <input type="search" id="search" placeholder="ابحث عن منتج..." autocomplete="off">
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="all">الكل</button>
+      <button class="chip" data-cat="accessories">إكسسوارات</button>
+      <button class="chip" data-cat="home-wear">ملابس منزلية</button>
+      <button class="chip" data-cat="outerwear">معاطف</button>
+    </div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <!-- السلة -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="سلة التسوق">
+    <div class="cart-head">
+      <h2>سلة التسوق</h2>
+      <button class="icon-btn" id="cartClose" aria-label="إغلاق">✕</button>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <p class="empty" id="cartEmpty">السلة فارغة.</p>
+    <div class="cart-foot">
+      <div class="total"><span>المجموع</span><strong id="cartTotal">0 دج</strong></div>
+      <button class="btn btn-block" id="checkoutBtn" disabled>إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <!-- نموذج الطلب -->
+  <dialog id="checkoutDialog" class="checkout">
+    <form id="checkoutForm" novalidate>
+      <div class="checkout-head">
+        <h2>معلومات الطلب</h2>
+        <button type="button" class="icon-btn" id="checkoutClose" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="form-row">
+        <label>الاسم <input name="firstName" required maxlength="40"></label>
+        <label>اللقب <input name="lastName" required maxlength="40"></label>
+      </div>
+      <label>رقم الهاتف <input name="phone" type="tel" inputmode="numeric" placeholder="0550123456" required></label>
+      <label>الولاية
+        <select name="wilaya" id="wilayaSelect" required>
+          <option value="">اختر الولاية</option>
+        </select>
+      </label>
+      <label>العنوان الكامل <textarea name="address" rows="2" required maxlength="200"></textarea></label>
+
+      <p class="form-error" id="formError"></p>
+      <button class="btn btn-block" type="submit">تأكيد الطلب</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/wilayas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
