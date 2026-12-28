@@ -8,6 +8,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .product-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 18px;
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+    .product-gallery figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+    }
+    .product-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .product-gallery .pink-set {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: right center;
+    }
+    .product-gallery figcaption {
+      padding: 12px 14px;
+      color: #7d6b65;
+      font-weight: 500;
+    }
+    .product-gallery .product-price {
+      display: block;
+      margin-top: 4px;
+      color: #8e4f5a;
+      font-weight: 700;
+    }
+    .order-form-toggle {
+      display: block;
+      margin: 0 auto 28px;
+      padding: 11px 24px;
+      border: 0;
+      border-radius: 10px;
+      background: #8e4f5a;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
@@ -25,6 +75,24 @@
     <h1>أناقة تدفئك في الشتاء</h1>
     <p>مجموعة مختارة من الإكسسوارات والملابس الفاخرة</p>
   </section>
+
+  <section class="product-gallery" aria-label="صور المنتجات">
+    <figure>
+      <img src="images/accessories-assortment.png" alt="قبعات وقفازات فرو بألوان متعددة" fetchpriority="high">
+      <figcaption>
+        قبعات وقفازات فرو بألوان متعددة
+        <span class="product-price">1700 دج</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img class="pink-set" src="images/pink-fur-set.jpeg" alt="قبعة فرو وردية" loading="lazy">
+      <figcaption>
+        قبعة فرو وردية
+        <span class="product-price">1700 دج</span>
+      </figcaption>
+    </figure>
+  </section>
+  <button class="order-form-toggle" id="openOrderForm" type="button">إدخال بيانات الطلب</button>
 
   <section class="toolbar">
     <input type="search" id="search" placeholder="ابحث عن منتج..." autocomplete="off">
@@ -69,6 +137,21 @@
       <label>الولاية
         <select name="wilaya" id="wilayaSelect" required>
           <option value="">اختر الولاية</option>
+          <option>أدرار</option><option>الشلف</option><option>الأغواط</option><option>أم البواقي</option>
+          <option>باتنة</option><option>بجاية</option><option>بسكرة</option><option>بشار</option>
+          <option>البليدة</option><option>البويرة</option><option>تمنراست</option><option>تبسة</option>
+          <option>تلمسان</option><option>تيارت</option><option>تيزي وزو</option><option>الجزائر</option>
+          <option>الجلفة</option><option>جيجل</option><option>سطيف</option><option>سعيدة</option>
+          <option>سكيكدة</option><option>سيدي بلعباس</option><option>عنابة</option><option>قالمة</option>
+          <option>قسنطينة</option><option>المدية</option><option>مستغانم</option><option>المسيلة</option>
+          <option>معسكر</option><option>ورقلة</option><option>وهران</option><option>البيض</option>
+          <option>إليزي</option><option>برج بوعريريج</option><option>بومرداس</option><option>الطارف</option>
+          <option>تندوف</option><option>تيسمسيلت</option><option>الوادي</option><option>خنشلة</option>
+          <option>سوق أهراس</option><option>تيبازة</option><option>ميلة</option><option>عين الدفلى</option>
+          <option>النعامة</option><option>عين تموشنت</option><option>غرداية</option><option>غليزان</option>
+          <option>تيميمون</option><option>برج باجي مختار</option><option>أولاد جلال</option><option>بني عباس</option>
+          <option>عين صالح</option><option>عين قزام</option><option>تقرت</option><option>جانت</option>
+          <option>المغير</option><option>المنيعة</option>
         </select>
       </label>
       <label>العنوان الكامل <textarea name="address" rows="2" required maxlength="200"></textarea></label>
@@ -83,5 +166,13 @@
   <script src="js/products.js"></script>
   <script src="js/wilayas.js"></script>
   <script src="js/app.js"></script>
+  <script>
+    document.getElementById("openOrderForm").addEventListener("click", () => {
+      document.getElementById("checkoutDialog").showModal();
+    });
+    document.getElementById("checkoutClose").addEventListener("click", () => {
+      document.getElementById("checkoutDialog").close();
+    });
+  </script>
 </body>
 </html>
